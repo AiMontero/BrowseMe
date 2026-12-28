@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Logo "Pestaña" de BrowseMe: ojo cerrado cuyas pestañas son las del navegador. Diseño propio, licencia MPL 2.0. -->
+  <!-- Logo de BrowseMe: una B acostada. El palo es la ceja, las panzas son dos párpados cerrados y debajo van las pestañas. Diseño propio, licencia MPL 2.0. -->
   <rect x="24" y="24" width="464" height="464" rx="105" fill="#FFC629"/>
   <g transform="translate(24 24) scale(.90625)">
-    <path d="M74 178C62 154 94 134 112 156C176 236 336 236 400 156C418 134 450 154 438 178C372 312 140 312 74 178Z" fill="#16243A"/><path d="M150 326L132 354M256 350V382" fill="none" stroke="#16243A" stroke-width="54" stroke-linecap="round"/><path d="M362 326L380 354" fill="none" stroke="#D8321F" stroke-width="54" stroke-linecap="round"/>
+    <g transform="translate(0 4)"><path d="M100 132Q256 92 412 132" fill="none" stroke="#16243A" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 214A90 90 0 0 0 262 214A84 84 0 0 0 430 214" fill="none" stroke="#16243A" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 346L81 372M262 342V374" fill="none" stroke="#16243A" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="M419 340L434 366" fill="none" stroke="#D8321F" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></g>
   </g>
 </svg>

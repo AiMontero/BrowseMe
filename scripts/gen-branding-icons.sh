@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
-# Regenera los íconos de branding/browseme a partir de branding/logo.svg.
+# Regenera los íconos de branding/browseme a partir de branding/logo.svg
+# y, para los de hasta 32 píxeles, de branding/logo-chico.svg.
 # Requiere rsvg-convert (librsvg2-bin) e ImageMagick. Los resultados se guardan
 # en el repositorio, así que compilar no necesita estas herramientas.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SVG="$ROOT/branding/logo.svg"
+SVG_CHICO="$ROOT/branding/logo-chico.svg"
 OUT="$ROOT/branding/browseme"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
-png() { rsvg-convert -w "$1" -h "$1" "$SVG" -o "$2"; }
+png() {
+  local origen="$SVG"
+  if [ "$1" -le 32 ]; then origen="$SVG_CHICO"; fi
+  rsvg-convert -w "$1" -h "$1" "$origen" -o "$2"
+}
 
 for s in 16 22 24 32 48 64 128 256; do png "$s" "$OUT/default$s.png"; done
 png 300 "$OUT/VisualElements_150.png"

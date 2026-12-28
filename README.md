@@ -1,4 +1,4 @@
-<img src="branding/logo.svg" alt="Logo de BrowseMe: un ojo cerrado" width="96">
+<img src="branding/logo.svg" alt="Logo de BrowseMe: una B acostada que forma dos ojos cerrados con pestañas" width="96">
 
 # BrowseMe
 
@@ -20,7 +20,7 @@ falta para reconstruir BrowseMe de forma repetible:
 | --- | --- |
 | `upstream.env` | Versión exacta de Firefox ESR, commit y huella de la clave de Mozilla |
 | `patches/` | Parches propios sobre Firefox, numerados y con su motivo |
-| `branding/` | Marca: logo "Pestaña", nombre, íconos y textos |
+| `branding/` | Marca: logo, nombre, íconos y textos |
 | `mozconfigs/` | Opciones de compilación comunes y por plataforma |
 | `scripts/` | Descargar, aplicar, compilar y actualizar |
 | `tests/` | Prueba de humo y auditoría de conexiones al iniciar |

@@ -70,7 +70,7 @@ prueba cada paquete en una máquina limpia de Linux y otra de Windows
 - **Marca.** Se parte de la marca `unofficial` que trae Firefox, pensada para
   compilaciones de terceros y sin marcas registradas, y se reemplazan nombre,
   íconos y textos. `scripts/gen-branding-icons.sh` regenera los íconos desde
-  `branding/logo.svg`.
+  `branding/logo.svg` y `branding/logo-chico.svg` (hasta 32 píxeles).
 - **Perfil separado.** El proveedor de la aplicación pasa a ser `BrowseMe`, así
   que no comparte perfil con un Firefox instalado.
 - **Extensiones firmadas.** En las ESR, Firefox permite desactivar la exigencia
