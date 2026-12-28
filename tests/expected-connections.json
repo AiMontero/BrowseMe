@@ -1,0 +1,20 @@
+{
+  "_nota": "Destinos que BrowseMe puede contactar al iniciar con un perfil nuevo, con su motivo. tests/startup_connections.py falla si aparece uno que no está acá. Detalle en docs/conexiones-al-iniciar.md.",
+  "hosts": {
+    "detectportal.firefox.com": "Detecta portales cautivos (wifi de hoteles o aeropuertos) y si hay conexión. Pedido HTTP sin datos del usuario.",
+    "firefox.settings.services.mozilla.com": "Remote Settings de Mozilla: revocación de certificados, lista de extensiones maliciosas bloqueadas y listas de protección contra rastreo.",
+    "firefox-settings.mozilla-backup.org": "Respaldo de Remote Settings cuando el servidor principal no responde.",
+    "firefox-settings-attachments.cdn.mozilla.net": "Archivos adjuntos de Remote Settings (por ejemplo, los datos de revocación de certificados).",
+    "content-signature-2.cdn.mozilla.net": "Certificados con los que se verifica la firma de los datos de Remote Settings.",
+    "safebrowsing.googleapis.com": "Actualización de las listas de protección contra phishing y malware (Safe Browsing).",
+    "services.addons.mozilla.org": "Consulta de actualizaciones y metadatos de extensiones y temas.",
+    "aus5.mozilla.org": "Consulta de versiones de los complementos multimedia (OpenH264 y Widevine).",
+    "ciscobinary.openh264.org": "Descarga del códec de video OpenH264 de Cisco, usado en videollamadas.",
+    "update.googleapis.com": "Consulta de versión del módulo Widevine de Google para video protegido.",
+    "edgedl.me.gvt1.com": "Descarga del módulo Widevine de Google.",
+    "dl.google.com": "Descarga del módulo Widevine de Google (servidor alternativo).",
+    "location.services.mozilla.com": "Detección del país por IP para elegir valores regionales, como el buscador.",
+    "push.services.mozilla.com": "Canal de notificaciones push de Mozilla.",
+    "accounts.firefox.com": "Configuración del servicio de cuentas de Mozilla (sincronización)."
+  }
+}

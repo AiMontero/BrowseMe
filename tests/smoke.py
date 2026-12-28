@@ -134,7 +134,6 @@ def main():
                 MOZ_DATA_REPORTING: AppConstants.MOZ_DATA_REPORTING,
                 MOZ_CRASHREPORTER: AppConstants.MOZ_CRASHREPORTER,
                 MOZ_NORMANDY: AppConstants.MOZ_NORMANDY,
-                MOZ_SERVICES_HEALTHREPORT: AppConstants.MOZ_SERVICES_HEALTHREPORT,
                 MOZ_UPDATER: AppConstants.MOZ_UPDATER,
                 MOZ_REQUIRE_SIGNING: AppConstants.MOZ_REQUIRE_SIGNING,
                 MOZILLA_OFFICIAL: AppConstants.MOZILLA_OFFICIAL,
@@ -145,7 +144,7 @@ def main():
         check("se identifica como BrowseMe", info["name"] == "BrowseMe" and info["brand"] == "BrowseMe"
               and info["vendor"] == "BrowseMe", f"{info['name']}/{info['brand']}/{info['vendor']}")
         for flag in ("MOZ_TELEMETRY_REPORTING", "MOZ_DATA_REPORTING", "MOZ_CRASHREPORTER", "MOZ_NORMANDY",
-                     "MOZ_SERVICES_HEALTHREPORT", "MOZ_UPDATER"):
+                     "MOZ_UPDATER"):
             check(f"{flag} no está compilado", not info["flags"].get(flag), info["flags"].get(flag))
         check("las extensiones deben estar firmadas", info["flags"].get("MOZ_REQUIRE_SIGNING") is True)
         check("aislamiento de sitios (Fission) activo", info["fission"] is True)

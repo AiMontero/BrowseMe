@@ -51,7 +51,8 @@ bibliotecas de terceros, que necesita herramientas que solo distribuye Mozilla.
 ## Compilación en GitHub Actions
 
 `.github/workflows/build.yml` compila las dos plataformas desde cero y después
-prueba cada paquete en una máquina limpia de Linux y otra de Windows. Corre:
+prueba cada paquete en una máquina limpia de Linux y otra de Windows
+(`test.yml`). Corre:
 
 - a mano, desde la pestaña **Actions** → **Compilar BrowseMe** → **Run workflow**;
 - al publicar una etiqueta `v*`;
