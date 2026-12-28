@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Versión del logo de BrowseMe para íconos de hasta 32 píxeles: un solo ojo cerrado, que se lee mejor en chico. Diseño propio, licencia MPL 2.0. -->
+  <rect x="24" y="24" width="464" height="464" rx="105" fill="#FFC629"/>
+  <g transform="translate(24 24) scale(.90625)">
+    <path d="M74 178C62 154 94 134 112 156C176 236 336 236 400 156C418 134 450 154 438 178C372 312 140 312 74 178Z" fill="#16243A"/><path d="M150 326L132 354M256 350V382" fill="none" stroke="#16243A" stroke-width="54" stroke-linecap="round"/><path d="M362 326L380 354" fill="none" stroke="#D8321F" stroke-width="54" stroke-linecap="round"/>
+  </g>
+</svg>
