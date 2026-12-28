@@ -14,7 +14,7 @@ cruzada, igual que las versiones oficiales de Firefox.
 ## Requisitos
 
 - Linux x86_64 (probado en Ubuntu 24.04), 16 GB de RAM y unos 40 GB libres.
-- `git`, `curl`, `gpg`, `patch`, `python3`, `tar`, `xz` y [rustup](https://rustup.rs).
+- `git`, `curl`, `gpg`, `patch`, `python3`, `tar`, `xz` y [rustup](https://rustup.rs). Para Windows, además `msitools`.
 - Acceso a internet. El sistema de compilación descarga de servidores de Mozilla
   el compilador y las bibliotecas en las versiones que fija el propio árbol; para
   Windows descarga además el SDK de Microsoft.
