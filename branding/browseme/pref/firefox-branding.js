@@ -17,3 +17,7 @@ pref("app.update.checkInstallTime.days", 2);
 pref("app.update.badgeWaitTime", 0);
 
 pref("devtools.selfxss.count", 5);
+
+// Firefox muestra en Windows y macOS, al primer inicio, los Términos de uso de
+// Mozilla y abre su aviso de privacidad. No corresponden a BrowseMe.
+pref("browser.preonboarding.enabled", false);
