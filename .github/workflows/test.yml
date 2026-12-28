@@ -21,7 +21,7 @@ permissions:
 jobs:
   resolve:
     name: Elegir paquetes
-    if: github.event_name != 'pull_request' || !contains(github.event.pull_request.labels.*.name, 'compilar')
+    if: inputs.run_id != '' || !contains(github.event.pull_request.labels.*.name, 'compilar')
     runs-on: ubuntu-24.04
     outputs:
       run_id: ${{ steps.pick.outputs.run_id }}
