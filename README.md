@@ -1,4 +1,8 @@
+<img src="branding/logo.svg" alt="Logo de BrowseMe: un ojo cerrado" width="96">
+
 # BrowseMe
+
+**Más pestañas, menos mirones.**
 
 Navegador libre y comunitario centrado en la privacidad, para Windows y Linux.
 Se construye sobre Firefox ESR con marca, configuración y parches propios.
@@ -16,7 +20,7 @@ falta para reconstruir BrowseMe de forma repetible:
 | --- | --- |
 | `upstream.env` | Versión exacta de Firefox ESR, commit y huella de la clave de Mozilla |
 | `patches/` | Parches propios sobre Firefox, numerados y con su motivo |
-| `branding/` | Marca provisoria: nombre, íconos y textos |
+| `branding/` | Marca: logo "Pestaña", nombre, íconos y textos |
 | `mozconfigs/` | Opciones de compilación comunes y por plataforma |
 | `scripts/` | Descargar, aplicar, compilar y actualizar |
 | `tests/` | Prueba de humo y auditoría de conexiones al iniciar |
