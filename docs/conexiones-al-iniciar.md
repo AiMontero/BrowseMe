@@ -31,7 +31,7 @@ Medición de referencia: Firefox ESR 153.9.0 oficial, 100 segundos, perfil nuevo
 | `services.addons.mozilla.org` | Actualizaciones y metadatos de extensiones | Se mantiene |
 | `aus5.mozilla.org` | Versiones de complementos multimedia | Revisar junto con Widevine |
 | `ciscobinary.openh264.org` | Códec OpenH264 para videollamadas | Se mantiene |
-| `update.googleapis.com`, `edgedl.me.gvt1.com`, `dl.google.com` | Módulo Widevine de Google para video protegido | Decidir: descargar solo cuando un sitio lo pida |
+| `update.googleapis.com`, `edgedl.me.gvt1.com`, `dl.google.com`, `www.google.com` | Módulo Widevine de Google para video protegido | Decidir: descargar solo cuando un sitio lo pida |
 | `location.services.mozilla.com` | País por IP para valores regionales | Apagar: el buscador lo elige el usuario |
 | `push.services.mozilla.com` | Notificaciones push | Decidir: conectar solo si un sitio tiene permiso |
 | `accounts.firefox.com` | Configuración de cuentas de Mozilla | Apagar mientras no haya sincronización |

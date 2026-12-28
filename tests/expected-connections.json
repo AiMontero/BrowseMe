@@ -13,6 +13,7 @@
     "update.googleapis.com": "Consulta de versión del módulo Widevine de Google para video protegido.",
     "edgedl.me.gvt1.com": "Descarga del módulo Widevine de Google.",
     "dl.google.com": "Descarga del módulo Widevine de Google (servidor alternativo).",
+    "www.google.com": "Descarga del módulo Widevine de Google (servidor alternativo, ruta /dl/release2/chrome_component).",
     "location.services.mozilla.com": "Detección del país por IP para elegir valores regionales, como el buscador.",
     "push.services.mozilla.com": "Canal de notificaciones push de Mozilla.",
     "accounts.firefox.com": "Configuración del servicio de cuentas de Mozilla (sincronización)."

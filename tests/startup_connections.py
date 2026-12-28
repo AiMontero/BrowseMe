@@ -20,6 +20,7 @@ import os
 import select
 import socket
 import sys
+import tempfile
 import threading
 import time
 import urllib.parse
@@ -177,7 +178,11 @@ def main():
         "network.proxy.allow_hijacking_localhost": True,
     }
     start = time.time()
-    browser = Browser(args.binary, prefs, marionette=False)
+    # Registro HTTP del propio navegador: permite ver la dirección completa de un
+    # destino sin motivo registrado (el proxy solo ve el nombre del servidor).
+    http_log = os.path.join(tempfile.mkdtemp(prefix="browseme-httplog-"), "http.log")
+    browser = Browser(args.binary, prefs, marionette=False,
+                      extra_env={"MOZ_LOG": "nsHttp:3", "MOZ_LOG_FILE": http_log})
     try:
         time.sleep(args.seconds)
         alive = browser.proc.poll() is None
@@ -209,6 +214,19 @@ def main():
         for host in quiet:
             print(f"     {host}")
     if unknown:
+        print("\nPedidos a los destinos sin motivo, según el registro del navegador:")
+        log_dir = os.path.dirname(http_log)
+        shown = set()
+        for name in os.listdir(log_dir):
+            with open(os.path.join(log_dir, name), encoding="utf-8", errors="replace") as f:
+                for line in f:
+                    if "uri=" in line and any(h in line for h in unknown):
+                        uri = line.split("uri=", 1)[1].split()[0].rstrip("]")
+                        if uri not in shown:
+                            shown.add(uri)
+                            print(f"     {uri}")
+        if not shown:
+            print("     (el registro no los muestra)")
         print(f"\nFALLA: {len(unknown)} destino(s) sin motivo registrado en tests/expected-connections.json")
         sys.exit(1)
     print("\nOK: todas las conexiones tienen un motivo registrado")
