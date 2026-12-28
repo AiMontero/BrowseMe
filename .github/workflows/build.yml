@@ -1,0 +1,105 @@
+name: Compilar BrowseMe
+
+# Compila Linux y Windows desde cero y prueba los paquetes en máquinas limpias.
+# Cada compilación tarda horas, así que no corre en cada cambio:
+#   - a mano, desde la pestaña Actions (Run workflow);
+#   - al publicar una etiqueta vX.Y;
+#   - en un pull request, solo si lleva la etiqueta "compilar".
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+  pull_request:
+    types: [labeled, synchronize, opened, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'compilar')
+    name: Compilar (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [linux, windows]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Liberar espacio en disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL \
+                      /usr/local/share/boost /usr/share/swift
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h /
+
+      - name: Instalar herramientas del sistema
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            build-essential curl git gnupg m4 patch python3 python3-venv tar unzip xz-utils zip
+
+      - name: Compilar y empaquetar
+        env:
+          BROWSEME_SOURCE: tarball
+        run: scripts/build.sh ${{ matrix.target }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browseme-${{ matrix.target }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  test-linux:
+    name: Probar en Linux limpio
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: browseme-linux
+          path: dist
+      - name: Verificar sumas y extraer
+        run: |
+          cd dist && sha256sum -c SHA256SUMS-linux.txt
+          tar -xf browseme-*.tar.xz
+      - name: Bibliotecas de escritorio que cualquier Linux con entorno gráfico ya trae
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libgtk-3-0t64 libasound2t64 libdbus-glib-1-2 libx11-xcb1
+      - name: Abre, carga HTTPS y rechaza certificados inválidos
+        run: python3 tests/smoke.py --binary dist/browseme/browseme --online
+      - name: Conexiones al iniciar
+        run: python3 tests/startup_connections.py --binary dist/browseme/browseme
+
+  test-windows:
+    name: Probar en Windows limpio
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: browseme-windows
+          path: dist
+      - name: Extraer
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem dist -Filter "browseme-*.zip" | Select-Object -First 1
+          Expand-Archive -Path $zip.FullName -DestinationPath dist
+      - name: Abre, carga HTTPS y rechaza certificados inválidos
+        shell: pwsh
+        run: python tests/smoke.py --binary dist/browseme/browseme.exe --online
+      - name: Conexiones al iniciar
+        shell: pwsh
+        run: python tests/startup_connections.py --binary dist/browseme/browseme.exe

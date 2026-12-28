@@ -1,0 +1,66 @@
+name: Vigilar actualizaciones de Firefox ESR
+
+# Una vez por día mira si Mozilla publicó una actualización de la serie ESR.
+# Si la hay, prueba los parches contra ella y abre un aviso (issue) con el
+# resultado. No compila ni publica nada.
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Buscar publicación nueva
+        id: check
+        run: |
+          set +e
+          scripts/update-esr.sh --check-only
+          code=$?
+          set -e
+          if [ "$code" = 10 ]; then echo "new=1" >> "$GITHUB_OUTPUT"; elif [ "$code" != 0 ]; then exit "$code"; fi
+      - name: Probar los parches contra la publicación nueva
+        if: steps.check.outputs.new == '1'
+        id: update
+        env:
+          BROWSEME_SOURCE: git
+        run: |
+          set +e
+          scripts/update-esr.sh > resultado.txt 2>&1
+          code=$?
+          set -e
+          cat resultado.txt
+          source upstream.env
+          echo "version=$FIREFOX_VERSION" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 0 ]; then echo "estado=Todos los parches aplican." >> "$GITHUB_OUTPUT"
+          elif [ "$code" = 2 ]; then echo "estado=ATENCIÓN: hay parches que no aplican." >> "$GITHUB_OUTPUT"
+          else exit "$code"; fi
+      - name: Abrir aviso
+        if: steps.check.outputs.new == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.update.outputs.version }}
+          ESTADO: ${{ steps.update.outputs.estado }}
+        run: |
+          title="Actualizar a Firefox $VERSION"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq 'length')"
+          if [ "$existing" != 0 ]; then echo "Ya hay un aviso abierto."; exit 0; fi
+          {
+            echo "Mozilla publicó Firefox $VERSION. Objetivo: publicar BrowseMe actualizado dentro de las 48 horas."
+            echo
+            echo "$ESTADO"
+            echo
+            echo '```'
+            sed 's/\x1b\[[0-9;]*m//g' resultado.txt | tail -40
+            echo '```'
+            echo
+            echo "Pasos: correr \`scripts/update-esr.sh\`, corregir parches si hace falta, abrir un pull request con la etiqueta \`compilar\`."
+          } > cuerpo.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file cuerpo.md
