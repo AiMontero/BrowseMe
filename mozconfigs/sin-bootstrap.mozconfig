@@ -1,0 +1,7 @@
+# Extra opcional para entornos sin acceso a los servidores de Mozilla
+# (BROWSEME_MOZCONFIG_EXTRA=mozconfigs/sin-bootstrap.mozconfig). Usa las
+# herramientas del sistema: clang >= 19, lld, cbindgen, nasm, node y Rust.
+# No sirve para paquetes de publicación: desactiva el aislamiento RLBox de
+# bibliotecas de terceros porque requiere el sysroot WASI de Mozilla.
+ac_add_options --disable-bootstrap
+ac_add_options --without-wasm-sandboxed-libraries

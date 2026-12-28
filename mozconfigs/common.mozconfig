@@ -1,0 +1,30 @@
+# Opciones comunes a Linux y Windows. scripts/build.sh arma el mozconfig final
+# concatenando este archivo con el de la plataforma.
+
+ac_add_options --enable-application=browser
+
+# Identidad propia: nombre del ejecutable, carpeta de datos y marca.
+ac_add_options --with-app-name=browseme
+ac_add_options --with-app-basename=BrowseMe
+ac_add_options --with-branding=browser/branding/browseme
+ac_add_options --with-distribution-id=io.github.aimontero.browseme
+
+# Compilación optimizada, sin símbolos de depuración ni binarios de prueba.
+ac_add_options --enable-release
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-tests
+
+# Sin telemetría ni envío de fallos. MOZ_TELEMETRY_REPORTING solo se activa en
+# compilaciones oficiales de Mozilla (MOZILLA_OFFICIAL), que acá no se define;
+# el parche 0001 quita además el informe de salud y Normandy.
+ac_add_options --disable-crashreporter
+
+# El actualizador de Mozilla no sirve para BrowseMe. Las actualizaciones
+# propias y firmadas llegan en la etapa 4.
+ac_add_options --disable-updater
+
+# Las extensiones deben estar firmadas. En las ESR esto viene apagado de
+# fábrica; se enciende a propósito.
+export MOZ_REQUIRE_SIGNING=1

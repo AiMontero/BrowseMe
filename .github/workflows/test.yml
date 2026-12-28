@@ -1,0 +1,98 @@
+name: Probar paquetes
+
+# Prueba los paquetes en una máquina limpia de Linux y otra de Windows.
+#   - Lo llama "Compilar BrowseMe" al terminar de compilar.
+#   - En un pull request sin la etiqueta "compilar" (cambios en pruebas o
+#     documentación) reutiliza los paquetes de la última compilación exitosa
+#     de la misma rama, para no recompilar durante horas.
+on:
+  workflow_call:
+    inputs:
+      run_id:
+        description: Ejecución de "Compilar BrowseMe" de la que se toman los paquetes
+        required: true
+        type: string
+  pull_request:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  resolve:
+    name: Elegir paquetes
+    if: inputs.run_id != '' || !contains(github.event.pull_request.labels.*.name, 'compilar')
+    runs-on: ubuntu-24.04
+    outputs:
+      run_id: ${{ steps.pick.outputs.run_id }}
+    steps:
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIVEN: ${{ inputs.run_id }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if [ -n "$GIVEN" ]; then echo "run_id=$GIVEN" >> "$GITHUB_OUTPUT"; exit 0; fi
+          line="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?branch=$BRANCH&status=success&per_page=1" \
+                  --jq '.workflow_runs[0] | select(.) | "\(.id) \(.head_sha)"')"
+          if [ -z "$line" ]; then
+            echo "::notice::Todavía no hay una compilación exitosa de la rama $BRANCH; no hay paquetes para probar."
+            exit 0
+          fi
+          echo "::notice::Se prueban los paquetes de la ejecución ${line% *} (commit ${line#* })."
+          echo "run_id=${line% *}" >> "$GITHUB_OUTPUT"
+
+  linux:
+    name: Probar en Linux limpio
+    needs: resolve
+    if: needs.resolve.outputs.run_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: browseme-linux
+          path: dist
+          run-id: ${{ needs.resolve.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Verificar sumas y extraer
+        run: |
+          cd dist && sha256sum -c SHA256SUMS-linux.txt
+          tar -xf browseme-*.tar.xz
+      - name: Bibliotecas de escritorio que cualquier Linux con entorno gráfico ya trae
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libgtk-3-0t64 libasound2t64 libdbus-glib-1-2 libx11-xcb1
+      - name: Abre, carga HTTPS y rechaza certificados inválidos
+        run: python3 tests/smoke.py --binary dist/browseme/browseme --online
+      - name: Conexiones al iniciar
+        if: always()
+        run: python3 tests/startup_connections.py --binary dist/browseme/browseme
+
+  windows:
+    name: Probar en Windows limpio
+    needs: resolve
+    if: needs.resolve.outputs.run_id != ''
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: browseme-windows
+          path: dist
+          run-id: ${{ needs.resolve.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Extraer
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem dist -Filter "browseme-*.zip" | Select-Object -First 1
+          Expand-Archive -Path $zip.FullName -DestinationPath dist
+      - name: Abre, carga HTTPS y rechaza certificados inválidos
+        shell: pwsh
+        run: python tests/smoke.py --binary dist/browseme/browseme.exe --online
+      - name: Conexiones al iniciar
+        if: always()
+        shell: pwsh
+        run: python tests/startup_connections.py --binary dist/browseme/browseme.exe

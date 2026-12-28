@@ -1,0 +1,31 @@
+BrowseMe: identidad propia y sin servicios que envían datos
+
+- MOZ_APP_VENDOR pasa a "BrowseMe": el perfil queda separado del de Firefox
+  (~/.config/browseme/ en Linux, %APPDATA%\BrowseMe\ en Windows).
+- Se dejan de compilar el informe de salud (MOZ_SERVICES_HEALTHREPORT) y el
+  ejecutor de estudios remotos Normandy (MOZ_NORMANDY). Junto con telemetría y
+  envío de fallos apagados en el mozconfig, MOZ_DATA_REPORTING queda sin definir.
+
+No toca el aislamiento de procesos, la criptografía ni los certificados.
+---
+diff --git a/browser/moz.configure b/browser/moz.configure
+index 3ea3d88b93..75567c0495 100644
+--- a/browser/moz.configure
++++ b/browser/moz.configure
+@@ -3,15 +3,13 @@
+ # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ 
+ imply_option("MOZ_PLACES", True)
+-imply_option("MOZ_SERVICES_HEALTHREPORT", True)
+ imply_option("MOZ_SERVICES_SYNC", True)
+ imply_option("MOZ_DEDICATED_PROFILES", True)
+ imply_option("MOZ_BLOCK_PROFILE_DOWNGRADE", True)
+-imply_option("MOZ_NORMANDY", True)
+ imply_option("MOZ_PROFILE_MIGRATOR", True)
+ 
+ 
+-imply_option("MOZ_APP_VENDOR", "Mozilla")
++imply_option("MOZ_APP_VENDOR", "BrowseMe")
+ imply_option("MOZ_APP_ID", "{ec8030f7-c20a-464f-9b0e-13a3a9e97384}")
+ # Include the DevTools client, not just the server (which is the default)
+ imply_option("MOZ_DEVTOOLS", "all")

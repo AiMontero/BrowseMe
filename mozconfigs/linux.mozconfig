@@ -1,0 +1,3 @@
+# Linux x86_64. Las herramientas (clang, sysroot, cbindgen, etc.) las descarga
+# el propio sistema de compilación de Mozilla en versiones fijadas por el árbol.
+ac_add_options --enable-bootstrap

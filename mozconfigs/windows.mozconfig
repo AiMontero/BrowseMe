@@ -1,0 +1,8 @@
+# Windows 10/11 x86_64, compilado de forma cruzada desde Linux, igual que las
+# compilaciones oficiales de Mozilla. El sistema de compilación descarga
+# clang-cl, el SDK de Windows, wine y NSIS.
+ac_add_options --target=x86_64-pc-windows-msvc
+ac_add_options --enable-bootstrap
+
+# Tarea programada de Mozilla que informa el navegador predeterminado.
+ac_add_options --disable-default-browser-agent
