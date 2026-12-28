@@ -2,6 +2,6 @@
   <!-- Logo "Pestaña" de BrowseMe: ojo cerrado cuyas pestañas son las del navegador. Diseño propio, licencia MPL 2.0. -->
   <rect x="24" y="24" width="464" height="464" rx="105" fill="#FFC629"/>
   <g transform="translate(24 24) scale(.90625)">
-    <g fill="none" stroke="#16243A" stroke-width="58" stroke-linecap="round"><path d="M82 176C140 292 372 292 430 176"/><path d="M146 312L118 356"/><path d="M256 342V394"/></g><path d="M366 312L394 356" fill="none" stroke="#F0503C" stroke-width="58" stroke-linecap="round"/>
+    <path d="M74 178C62 154 94 134 112 156C176 236 336 236 400 156C418 134 450 154 438 178C372 312 140 312 74 178Z" fill="#16243A"/><path d="M150 326L132 354M256 350V382" fill="none" stroke="#16243A" stroke-width="54" stroke-linecap="round"/><path d="M362 326L380 354" fill="none" stroke="#D8321F" stroke-width="54" stroke-linecap="round"/>
   </g>
 </svg>
